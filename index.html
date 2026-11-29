@@ -38,6 +38,7 @@
     font-display: swap;
   }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 <script src="lib/phaser.min.js"></script>
 <style>
   :root {
@@ -342,9 +343,6 @@
     object-fit: cover;
     object-position: top left;
     display: block;
-    opacity: 0.85;
-    filter: grayscale(0.3) brightness(0.8);
-    transition: opacity var(--transition), filter var(--transition);
   }
 
   /* Gradient vignette fading into card background on the right edge */
@@ -352,18 +350,13 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to right, transparent 50%, var(--surface) 100%);
+    background: linear-gradient(to right, transparent 75%, var(--surface) 100%);
     pointer-events: none;
     transition: background var(--transition);
   }
 
   .project-card:hover .card-screenshot::after {
-    background: linear-gradient(to right, transparent 50%, var(--surface2) 100%);
-  }
-
-  .project-card:hover .card-screenshot img {
-    opacity: 1;
-    filter: grayscale(0.1) brightness(0.95);
+    background: linear-gradient(to right, transparent 75%, var(--surface2) 100%);
   }
 
   /* Fallback when no screenshot */
@@ -871,8 +864,7 @@
   .bundle-card .card-screenshot { display: flex; align-items: center; justify-content: center; }
   .bundle-card .card-screenshot::after { display: none; }
   .bundle-apps { display: grid; grid-template-columns: repeat(4, 36px); gap: 0.55rem; }
-  .card-app .card-screenshot .bundle-apps img { position: static; width: 36px; height: 36px; border-radius: 24%; opacity: 0.9; filter: none; }
-  .bundle-card:hover .card-screenshot .bundle-apps img { opacity: 1; }
+  .card-app .card-screenshot .bundle-apps img { position: static; width: 36px; height: 36px; border-radius: 24%; }
 
   /* ─── Responsive ─────────────────────────────────────────── */
   @media (max-width: 640px) {
@@ -901,19 +893,14 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  .fadeup {
-    opacity: 0;
-    animation: fadeUp 0.7s ease forwards;
+  /* Karten blenden beim Scrollen ein (nur mit JS, sonst sofort sichtbar) */
+  html.js .fadeup:not(.in) { opacity: 0; transform: translateY(24px); }
+  /* backwards statt forwards: Hover-Transform bleibt nach der Animation wirksam */
+  html.js .fadeup.in { animation: fadeUp 0.7s ease backwards; animation-delay: var(--d, 0s); }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .fadeup:not(.in) { opacity: 1; transform: none; }
+    html.js .fadeup.in { animation: none; }
   }
-
-  .fadeup:nth-child(1) { animation-delay: 0.1s; }
-  .fadeup:nth-child(2) { animation-delay: 0.2s; }
-  .fadeup:nth-child(3) { animation-delay: 0.3s; }
-  .fadeup:nth-child(4) { animation-delay: 0.4s; }
-  .fadeup:nth-child(5) { animation-delay: 0.5s; }
-  .fadeup:nth-child(6) { animation-delay: 0.6s; }
-  .fadeup:nth-child(7) { animation-delay: 0.7s; }
-  .fadeup:nth-child(8) { animation-delay: 0.8s; }
 
   .hero-content > * {
     opacity: 0;
@@ -1957,6 +1944,20 @@ window.addEventListener('resize', () => {
     resizePhaser();
   });
 });
+</script>
+<script>
+// Karten einblenden, sobald sie ins Bild kommen
+(() => {
+  const cards = document.querySelectorAll('.fadeup');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => {
+    const vis = entries.filter(e => e.isIntersecting).map(e => e.target);
+    vis.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.top - rb.top || ra.left - rb.left; });
+    vis.forEach((c, i) => { c.style.setProperty('--d', Math.min(i, 5) * 0.08 + 's'); c.classList.add('in'); io.unobserve(c); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+  cards.forEach(c => io.observe(c));
+})();
 </script>
 
 </body>
