@@ -850,6 +850,34 @@
     margin: 0;
   }
 
+  /* ─── aapps-Karten (generiert, Store-Links statt Kartenlink) ── */
+  .card-app .card-icon { opacity: 1; padding: 0; }
+  .card-app .card-screenshot img { position: absolute; inset: 0; }
+  .card-app .card-icon img { width: 34px; height: 34px; border-radius: 8px; display: block; }
+  .card-stores { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+  .store-btn, .store-soon {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid rgba(79,142,247,0.35);
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .store-btn:hover { background: rgba(79,142,247,0.12); border-color: var(--accent); }
+  .store-soon { color: var(--text-muted); border-color: var(--border); }
+  .bundle-card { grid-template-columns: 1fr; max-width: 640px; margin: 1.5rem auto 0; }
+  .bundle-card .card-body { align-items: center; text-align: center; padding: 2rem; }
+  .bundle-head { display: flex; align-items: center; gap: 1rem; text-align: left; }
+  .bundle-head img { border-radius: 12px; }
+  .bundle-card .card-title { padding-top: 0; font-size: 1.15rem; }
+  .bundle-cat { font-size: 0.85rem; color: var(--text-dim); }
+  .bundle-cat b { color: var(--text); font-weight: 500; }
+  .bundle-incl { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 0.5rem; }
+  .bundle-apps { display: grid; grid-template-columns: repeat(9, 44px); gap: 0.6rem; }
+  .bundle-apps img { width: 44px; height: 44px; border-radius: 24%; }
+
   /* ─── Responsive ─────────────────────────────────────────── */
   @media (max-width: 640px) {
     nav { padding: 1rem 1.25rem; }
@@ -860,6 +888,10 @@
     .project-card { grid-template-columns: 1fr; min-height: unset; }
     .card-screenshot, .card-screenshot-empty { border-radius: var(--radius-lg) var(--radius-lg) 0 0; height: 160px; }
     .card-screenshot img { object-position: top; }
+    .card-app .card-screenshot img { object-position: center 30%; }
+    .bundle-card .card-body { padding: 1.5rem 1.25rem; }
+    .bundle-apps { grid-template-columns: repeat(6, 40px); gap: 0.75rem; }
+    .bundle-apps img { width: 40px; height: 40px; }
     .contact-box { padding: 2rem 1.5rem; }
   }
 
@@ -1146,26 +1178,370 @@
       </div>
     </a>
 
-    <!-- Cows on Ice -->
-    <a class="project-card card-cyan fadeup" href="https://xapient.solutions/games/cowsonice/" target="_blank" rel="noopener">
+    <!-- aapps:cards:start (generiert von aapps docs/overview/tools/build-html.js --site) -->
+    <!-- sleepr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#86B7CC1f">
       <div class="card-screenshot">
-        <img src="./assets/cows.png" alt="Cows on Ice Screenshot" loading="lazy">
+        <img src="./assets/aapps/sleepr-shot.webp" alt="sleepr Screenshot" width="498" height="1080" loading="lazy">
       </div>
       <div class="card-body">
-        <div class="card-icon">🐄</div>
-        <div class="card-title">Cows on Ice</div>
-        <div class="card-desc">A browser game built with Phaser 3 — developed as a hands-on learning project to master the framework before teaching it to students. Physics, sprites, and slippery cows.</div>
+        <div class="card-icon"><img src="./assets/aapps/sleepr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">sleepr</div>
+        <div class="card-desc">Erzeugt weißes, rosa, braunes, graues und grünes Rauschen live am Handy und mischt es frei zusammen. Ganz ohne Audiodateien oder Schleifen, mit Meereswellen-Modus, Presets und Spektrumanzeige. Ideal zum Einschlafen, Konzentrieren oder Abschirmen, der Timer blendet am Ende sanft aus.</div>
         <div class="card-tags">
-          <span class="tag">Phaser 3</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Game Dev</span>
-          <span class="tag">Education</span>
+          <span class="tag">Rauschgenerator</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
         </div>
-        <span class="card-ext">Play ↗</span>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839926171" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.sleepr" target="_blank" rel="noopener">Google Play ↗</a></div>
       </div>
-    </a>
+    </div>
+
+    <!-- levlr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#C6F24E1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/levlr-shot.webp" alt="levlr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/levlr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">levlr</div>
+        <div class="card-desc">Eine Wasserwaage, die genau zeigt, wie schief etwas ist, egal ob auf der Kante oder flach liegend. Die Blase schwappt mit echter Federphysik und rastet bei 0,0° spürbar ein, kalibrierbar in zwei Schritten. Perfekt zum Bilderaufhängen, Regalmontieren oder Tischausrichten.</div>
+        <div class="card-tags">
+          <span class="tag">Wasserwaage</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839756422" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.levlr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- nordr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#8AD8FF1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/nordr-shot.webp" alt="nordr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/nordr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">nordr</div>
+        <div class="card-desc">Ein Kompass, der ruhig und genau zeigt, wohin dein Handy schaut. Funktioniert flach und aufrecht ohne Sprung, zeigt die Genauigkeit an und hält auf Wunsch einen Kurs. Praktisch beim Wandern, zum Orientieren oder um die Himmelsrichtung von Balkon und Fenster zu prüfen.</div>
+        <div class="card-tags">
+          <span class="tag">Kompass</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839926342" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.nordr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- spinr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#B9A2FF1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/spinr-shot.webp" alt="spinr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/spinr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">spinr</div>
+        <div class="card-desc">Ein Glücksrad, das sich wie ein echtes dreht und fair irgendwo stehen bleibt. Mit Schwung anwerfen, bis zu 50 Einträge, eigene Räder und fertige Vorlagen. Für alle Fälle, wo keiner entscheiden will: was es zum Essen gibt oder wer als Nächstes dran ist.</div>
+        <div class="card-tags">
+          <span class="tag">Glücksrad</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839926164" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.spinr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- scorr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#FFD24A1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/scorr-shot.webp" alt="scorr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/scorr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">scorr</div>
+        <div class="card-desc">Zählt Punkte beim Spieleabend, beim Kartenspielen oder beim Tischtennis. Jeder Spieler bekommt eine große Farbfläche: oben tippen heißt plus, unten minus, Ziehen zählt in Schritten. Für 1 bis 8 Spieler oder Teams, mit Rundenverlauf, Zettel und Stift kannst du dir sparen.</div>
+        <div class="card-tags">
+          <span class="tag">Punktezähler</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839926570" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.scorr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- focusr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#FF6E5A1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/focusr-shot.webp" alt="focusr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/focusr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">focusr</div>
+        <div class="card-desc">Ein visueller Timer: Die Restzeit siehst du als farbige Scheibe, die langsam kleiner wird. Einfach am Rad drehen, Skala von 5 bis 120 Minuten, im Querformat auch schön am Beamer. Ideal zum Lernen, Kochen, für Besprechungen oder im Unterricht.</div>
+        <div class="card-tags">
+          <span class="tag">Visueller Timer</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839926639" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.focusr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- roundr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#FF6B3D1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/roundr-shot.webp" alt="roundr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/roundr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">roundr</div>
+        <div class="card-desc">Ein Intervall-Timer für Sport, Spielrunden, Lernen und Kochen. Aktiv und Pause wechseln sich ab, groß lesbar aus drei Metern, mit Ton und Vibration, auch bei gesperrtem Bildschirm. Mit fertigen Vorlagen wie Tabata, Spielrunde oder Lernen 25/5 oder eigenen Timern.</div>
+        <div class="card-tags">
+          <span class="tag">Intervall-Timer</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839926499" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.roundr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- pulsr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#FF4FA01f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/pulsr-shot.webp" alt="pulsr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/pulsr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">pulsr</div>
+        <div class="card-desc">Ein Metronom zum Üben: Tempo einstellen, Start drücken, fertig. Der Klick ist sample-genau und schwankt nicht, das Tempo stellst du per Drehrad, Plus/Minus oder Tap-Tempo ein. Für alle, die ein Instrument lernen oder im Takt bleiben wollen, ohne Werbung.</div>
+        <div class="card-tags">
+          <span class="tag">Metronom</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839926809" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.pulsr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- loudr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#FF8A3D1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/loudr-shot.webp" alt="loudr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/loudr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">loudr</div>
+        <div class="card-desc">Ein Lautstärke-Messer: App öffnen und sofort sehen, wie laut es gerade ist. Mit Alltagsvergleich wie Gespräch oder Rasenmäher, Minimum, Mittelwert, Maximum und Verlauf der letzten 60 Sekunden. Praktisch im Klassenzimmer, beim Konzert oder wenn der Nachbar zu laut ist, ein Schätzwert, kein Eichgerät.</div>
+        <div class="card-tags">
+          <span class="tag">Lautstärke-Messer</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839926820" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.loudr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- tunr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#4DF0A21f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/tunr-shot.webp" alt="tunr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/tunr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">tunr</div>
+        <div class="card-desc">Ein chromatisches Stimmgerät: Ton spielen, Note und Abweichung sofort ablesen. Erkennt Töne von der tiefsten Bass-Saite bis ganz hoch, auf den Cent genau, mit eigenen Modi für Instrumente wie die Gitarre. Für Gitarre, Geige, Ukulele und Co., ruhig, hübsch und ganz ohne Internet.</div>
+        <div class="card-tags">
+          <span class="tag">Stimmgerät</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839926684" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.tunr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- magnr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#C08EFF1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/magnr-shot.webp" alt="magnr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/magnr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">magnr</div>
+        <div class="card-desc">Ein Metalldetektor und Magnetfeld-Messer mit Anzeige in Mikrotesla. Findet Schrauben, Nägel, Stahlträger und Magnete in der Nähe, mit Ausschlag, Verlauf und Ton. Ideal, bevor du in die Wand bohrst, und ehrlich: Er findet nur, was magnetisch ist.</div>
+        <div class="card-tags">
+          <span class="tag">Metalldetektor</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839927007" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.magnr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- dozr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#FF9EC71f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/dozr-shot.webp" alt="dozr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/dozr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">dozr</div>
+        <div class="card-desc">Ein Einschlaf-Timer für jede App: Musik, Podcast, Hörbuch oder YouTube. Du ziehst den Mond am Nachthimmel hoch, dozr blendet dann sanft aus und stoppt die Wiedergabe. Danach ist die Lautstärke wieder wie vorher, die perfekte Schwester von sleepr.</div>
+        <div class="card-tags">
+          <span class="tag">Einschlaf-Timer</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.dozr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- hertzr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#5B8DFF1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/hertzr-shot.webp" alt="hertzr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/hertzr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">hertzr</div>
+        <div class="card-desc">Ein sauberer Tongenerator: ein reiner Ton mit genau einstellbarer Frequenz und Wellenform. Von 1 Hz bis 22 kHz, mit Notenname, Sweep-Modus und Oszilloskop-Ansicht. Für Lautsprecher- und Subwoofer-Tests, Raumresonanzen oder den Physikunterricht.</div>
+        <div class="card-tags">
+          <span class="tag">Tongenerator</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839927042" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.hertzr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- hudr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#2EE6E61f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/hudr-shot.webp" alt="hudr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/hudr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">hudr</div>
+        <div class="card-desc">Ein GPS-Tacho, der deine Geschwindigkeit riesig anzeigt. Der HUD-Modus spiegelt die Zahl für die Windschutzscheibe, und ohne Internet-Berechtigung bleibt dein Standort garantiert am Handy. Fürs Rad, Auto, Boot oder beim Laufen, ein Richtwert, kein Eichgerät.</div>
+        <div class="card-tags">
+          <span class="tag">GPS-Tacho</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839926921" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.hudr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+
+    <!-- moovr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#8FDC5C1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/moovr-shot.webp" alt="moovr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/moovr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">moovr</div>
+        <div class="card-desc">Clumsy Cow: Eine tollpatschige Kuh hüpft über treibende Eisschollen, so weit sie nur kann. Springen, schieben, Stacheln ausweichen, Kleeblätter für Leben und Sterne für Kuh-Superkräfte sammeln. Ein lustiges Spiel für zwischendurch, ganz ohne Werbung und ohne Internet.</div>
+        <div class="card-tags">
+          <span class="tag">Spiel · Clumsy Cow</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839927509" target="_blank" rel="noopener">App Store ↗</a></div>
+      </div>
+    </div>
+
+    <!-- glidr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#CDE6FF1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/glidr-shot.webp" alt="glidr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/glidr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">glidr</div>
+        <div class="card-desc">Cool Cows on Ice: ein Physikrätsel, bei dem Kühe übers Eis schlittern. 48 Level mit echter Physik, Sternen pro Level und kniffligen Hindernissen wie Schanzen, Wasserlöchern und Stachelblöcken. Zum gemütlichen Knobeln für Groß und Klein, ganz ohne Werbung und ohne Internet.</div>
+        <div class="card-tags">
+          <span class="tag">Spiel · Cool Cows on Ice</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839927725" target="_blank" rel="noopener">App Store ↗</a></div>
+      </div>
+    </div>
+
+    <!-- thinkr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#F27BE81f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/thinkr-shot.webp" alt="thinkr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/thinkr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">thinkr</div>
+        <div class="card-desc">Neun kurze Denkspiele für zwischendurch, jede Runde dauert etwa eine Minute. Jeden Tag stellt thinkr drei davon als Tagestraining zusammen, alle anderen spielst du frei über den Lernpfad. Die Stufen passen sich deinem Spiel an, mit Gemächlich-Modus für mehr Zeit.</div>
+        <div class="card-tags">
+          <span class="tag">Denkspiele</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839927299" target="_blank" rel="noopener">App Store ↗</a></div>
+      </div>
+    </div>
+
+    <!-- dividr -->
+    <div class="project-card card-app fadeup" style="--card-accent:#6EE87A1f">
+      <div class="card-screenshot">
+        <img src="./assets/aapps/dividr-shot.webp" alt="dividr Screenshot" width="485" height="1080" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/dividr-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">dividr</div>
+        <div class="card-desc">Teilt Ausgaben in der Gruppe, im Urlaub, beim Segeltörn oder in der WG. Ganz ohne Konto, Server oder Internet: die Handys gleichen sich per QR-Code ab. Die Abrechnung kommt mit möglichst wenigen Überweisungen aus und lässt sich als Text teilen.</div>
+        <div class="card-tags">
+          <span class="tag">Gruppenkasse</span>
+          <span class="tag">Offline</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839927295" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.dividr" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </div>
+    </div>
+    <!-- aapps:cards:end -->
 
   </div>
+
+  <!-- aapps:bundle:start (generiert) -->
+  <div class="project-card card-app bundle-card fadeup" style="--card-accent:#F3C98B1f">
+    <div class="card-body">
+      <div class="bundle-head">
+        <img src="./assets/aapps/bundle-icon.webp" alt="" width="56" height="56">
+        <div>
+          <div class="card-title">xapient bundle</div>
+          <div class="bundle-cat">Alle Android-Apps in einem Kauf · <b>9,99 €</b></div>
+        </div>
+      </div>
+      <div class="card-desc">Ein Kauf schaltet alle xapient-Apps für Android frei, auch alle künftigen. Einmal kaufen und installiert lassen, jede xapient-App auf dem Gerät öffnet sich voll freigeschaltet. Einmaliger Kauf, kein Abo, keine Werbung. Nur für Android.</div>
+      <div class="card-stores"><span class="store-soon">Google Play: bald verfügbar</span></div>
+      <div class="bundle-incl">18 Apps enthalten</div>
+      <div class="bundle-apps">
+        <img src="./assets/aapps/sleepr-icon.webp" alt="sleepr" title="sleepr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/levlr-icon.webp" alt="levlr" title="levlr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/nordr-icon.webp" alt="nordr" title="nordr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/spinr-icon.webp" alt="spinr" title="spinr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/scorr-icon.webp" alt="scorr" title="scorr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/focusr-icon.webp" alt="focusr" title="focusr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/roundr-icon.webp" alt="roundr" title="roundr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/pulsr-icon.webp" alt="pulsr" title="pulsr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/loudr-icon.webp" alt="loudr" title="loudr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/tunr-icon.webp" alt="tunr" title="tunr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/magnr-icon.webp" alt="magnr" title="magnr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/dozr-icon.webp" alt="dozr" title="dozr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/hertzr-icon.webp" alt="hertzr" title="hertzr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/hudr-icon.webp" alt="hudr" title="hudr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/moovr-icon.webp" alt="moovr" title="moovr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/glidr-icon.webp" alt="glidr" title="glidr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/thinkr-icon.webp" alt="thinkr" title="thinkr" width="44" height="44" loading="lazy">
+        <img src="./assets/aapps/dividr-icon.webp" alt="dividr" title="dividr" width="44" height="44" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <!-- aapps:bundle:end -->
 </section>
 
 <!-- ─── About ─────────────────────────────────────────────── -->
