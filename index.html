@@ -867,16 +867,12 @@
   }
   .store-btn:hover { background: rgba(79,142,247,0.12); border-color: var(--accent); }
   .store-soon { color: var(--text-muted); border-color: var(--border); }
-  .bundle-card { grid-template-columns: 1fr; max-width: 640px; margin: 1.5rem auto 0; }
-  .bundle-card .card-body { align-items: center; text-align: center; padding: 2rem; }
-  .bundle-head { display: flex; align-items: center; gap: 1rem; text-align: left; }
-  .bundle-head img { border-radius: 12px; }
-  .bundle-card .card-title { padding-top: 0; font-size: 1.15rem; }
-  .bundle-cat { font-size: 0.85rem; color: var(--text-dim); }
-  .bundle-cat b { color: var(--text); font-weight: 500; }
-  .bundle-incl { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 0.5rem; }
-  .bundle-apps { display: grid; grid-template-columns: repeat(9, 44px); gap: 0.6rem; }
-  .bundle-apps img { width: 44px; height: 44px; border-radius: 24%; }
+  /* Bundle: Icon-Raster der Apps statt Screenshot */
+  .bundle-card .card-screenshot { display: flex; align-items: center; justify-content: center; }
+  .bundle-card .card-screenshot::after { display: none; }
+  .bundle-apps { display: grid; grid-template-columns: repeat(4, 36px); gap: 0.55rem; }
+  .card-app .card-screenshot .bundle-apps img { position: static; width: 36px; height: 36px; border-radius: 24%; opacity: 0.9; filter: none; }
+  .bundle-card:hover .card-screenshot .bundle-apps img { opacity: 1; }
 
   /* ─── Responsive ─────────────────────────────────────────── */
   @media (max-width: 640px) {
@@ -889,9 +885,8 @@
     .card-screenshot, .card-screenshot-empty { border-radius: var(--radius-lg) var(--radius-lg) 0 0; height: 160px; }
     .card-screenshot img { object-position: top; }
     .card-app .card-screenshot img { object-position: center 30%; }
-    .bundle-card .card-body { padding: 1.5rem 1.25rem; }
-    .bundle-apps { grid-template-columns: repeat(6, 40px); gap: 0.75rem; }
-    .bundle-apps img { width: 40px; height: 40px; }
+    .bundle-apps { grid-template-columns: repeat(9, 30px); gap: 0.45rem; }
+    .card-app .card-screenshot .bundle-apps img { width: 30px; height: 30px; }
     .contact-box { padding: 2rem 1.5rem; }
   }
 
@@ -1064,19 +1059,37 @@
       </div>
     </a>
 
-    <!-- life-nextcloudusers -->
-    <a class="project-card card-indigo fadeup" href="https://github.com/valueerrorx/life-nextcloudusers" target="_blank" rel="noopener">
+    <!-- nextcloud-usermanager -->
+    <a class="project-card card-indigo fadeup" href="https://github.com/valueerrorx/nextcloud-usermanager" target="_blank" rel="noopener">
       <div class="card-screenshot">
-        <img src="./assets/nextcloudusers2.png" alt="LiFE Nextcloud Users Screenshot" loading="lazy" style="object-position: center; transform: scale(1.25); transform-origin: center;">
+        <img src="./assets/nextcloud-usermanager.webp" alt="Nextcloud User Manager Screenshot" width="640" height="632" loading="lazy" style="object-position: left top;">
       </div>
       <div class="card-body">
         <div class="card-icon"><img src="./assets/icon.svg" style="width:22px;height:22px;"></div>
-        <div class="card-title">LiFE Nextcloud Users</div>
-        <div class="card-desc">Bulk-import Nextcloud and ownCloud users from CSV files. Special characters are sanitized automatically — ideal for schools provisioning entire classes at once.</div>
+        <div class="card-title">Nextcloud User Manager</div>
+        <div class="card-desc">Desktop app for admins managing Nextcloud users, groups and quotas at scale, e.g. at the start of a school year. Dashboard with key figures, searchable user list, batch actions with preview and exportable report, CSV import with unique usernames.</div>
         <div class="card-tags">
-          <span class="tag">Python 3</span>
-          <span class="tag">PyQt5</span>
+          <span class="tag">Electron</span>
+          <span class="tag">Vue 3</span>
           <span class="tag">Nextcloud</span>
+        </div>
+        <span class="card-ext">GitHub ↗</span>
+      </div>
+    </a>
+
+    <!-- nextnotes -->
+    <a class="project-card card-blue fadeup" href="https://github.com/valueerrorx/nextnotes" target="_blank" rel="noopener">
+      <div class="card-screenshot">
+        <img src="./assets/nextnotes.webp" alt="Next Notes Screenshot" width="640" height="640" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/icon.svg" style="width:22px;height:22px;"></div>
+        <div class="card-title">Next Notes</div>
+        <div class="card-desc">Notes, team workspaces and assignments as a native Nextcloud app. Rich text and Markdown with drawings, formulas and diagrams; teachers hand out assignments, students submit, feedback and points included. OneNote import, no data sent to third parties.</div>
+        <div class="card-tags">
+          <span class="tag">Nextcloud</span>
+          <span class="tag">PHP</span>
+          <span class="tag">Education</span>
         </div>
         <span class="card-ext">GitHub ↗</span>
       </div>
@@ -1116,6 +1129,25 @@
           <span class="tag">Electron</span>
           <span class="tag">Vue</span>
           <span class="tag">Vulkan</span>
+        </div>
+        <span class="card-ext">GitHub ↗</span>
+      </div>
+    </a>
+
+    <!-- languagetool-js -->
+    <a class="project-card card-purple fadeup" href="https://github.com/valueerrorx/languagetool-js" target="_blank" rel="noopener">
+      <div class="card-screenshot">
+        <img src="./assets/languagetool-js.webp" alt="languagetool-js example" width="630" height="810" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-icon">🔤</div>
+        <div class="card-title">LanguageTool JS</div>
+        <div class="card-desc">JavaScript port of LanguageTool for Node.js and the browser, on npm (v0.3.0). Much faster than the Java original (German checks up to ~7x) with far less memory, plus extra rules for German commas and das/dass. CLI, HTTP server and JS API for 9 languages.</div>
+        <div class="card-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Browser</span>
+          <span class="tag">npm</span>
         </div>
         <span class="card-ext">GitHub ↗</span>
       </div>
@@ -1502,46 +1534,46 @@
         <div class="card-stores"><a class="store-btn" href="https://apps.apple.com/app/id6839927295" target="_blank" rel="noopener">App Store ↗</a> <a class="store-btn" href="https://play.google.com/store/apps/details?id=solutions.xapient.dividr" target="_blank" rel="noopener">Google Play ↗</a></div>
       </div>
     </div>
+
+    <!-- xapient bundle -->
+    <div class="project-card card-app bundle-card fadeup" style="--card-accent:#F3C98B1f">
+      <div class="card-screenshot">
+        <div class="bundle-apps">
+          <img src="./assets/aapps/sleepr-icon.webp" alt="sleepr" title="sleepr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/levlr-icon.webp" alt="levlr" title="levlr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/nordr-icon.webp" alt="nordr" title="nordr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/spinr-icon.webp" alt="spinr" title="spinr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/scorr-icon.webp" alt="scorr" title="scorr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/focusr-icon.webp" alt="focusr" title="focusr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/roundr-icon.webp" alt="roundr" title="roundr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/pulsr-icon.webp" alt="pulsr" title="pulsr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/loudr-icon.webp" alt="loudr" title="loudr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/tunr-icon.webp" alt="tunr" title="tunr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/magnr-icon.webp" alt="magnr" title="magnr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/dozr-icon.webp" alt="dozr" title="dozr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/hertzr-icon.webp" alt="hertzr" title="hertzr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/hudr-icon.webp" alt="hudr" title="hudr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/moovr-icon.webp" alt="moovr" title="moovr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/glidr-icon.webp" alt="glidr" title="glidr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/thinkr-icon.webp" alt="thinkr" title="thinkr" width="36" height="36" loading="lazy">
+          <img src="./assets/aapps/dividr-icon.webp" alt="dividr" title="dividr" width="36" height="36" loading="lazy">
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-icon"><img src="./assets/aapps/bundle-icon.webp" alt="" width="34" height="34"></div>
+        <div class="card-title">xapient bundle</div>
+        <div class="card-desc">Ein Kauf schaltet alle xapient-Apps für Android frei, auch alle künftigen. Einmal kaufen und installiert lassen, jede xapient-App auf dem Gerät öffnet sich voll freigeschaltet. Einmaliger Kauf, kein Abo, keine Werbung. Nur für Android.</div>
+        <div class="card-tags">
+          <span class="tag">Alle Android-Apps in einem Kauf</span>
+          <span class="tag">9,99 €</span>
+          <span class="tag">18 Apps</span>
+        </div>
+        <div class="card-stores"><span class="store-soon">Google Play: bald verfügbar</span></div>
+      </div>
+    </div>
     <!-- aapps:cards:end -->
 
   </div>
-
-  <!-- aapps:bundle:start (generiert) -->
-  <div class="project-card card-app bundle-card fadeup" style="--card-accent:#F3C98B1f">
-    <div class="card-body">
-      <div class="bundle-head">
-        <img src="./assets/aapps/bundle-icon.webp" alt="" width="56" height="56">
-        <div>
-          <div class="card-title">xapient bundle</div>
-          <div class="bundle-cat">Alle Android-Apps in einem Kauf · <b>9,99 €</b></div>
-        </div>
-      </div>
-      <div class="card-desc">Ein Kauf schaltet alle xapient-Apps für Android frei, auch alle künftigen. Einmal kaufen und installiert lassen, jede xapient-App auf dem Gerät öffnet sich voll freigeschaltet. Einmaliger Kauf, kein Abo, keine Werbung. Nur für Android.</div>
-      <div class="card-stores"><span class="store-soon">Google Play: bald verfügbar</span></div>
-      <div class="bundle-incl">18 Apps enthalten</div>
-      <div class="bundle-apps">
-        <img src="./assets/aapps/sleepr-icon.webp" alt="sleepr" title="sleepr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/levlr-icon.webp" alt="levlr" title="levlr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/nordr-icon.webp" alt="nordr" title="nordr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/spinr-icon.webp" alt="spinr" title="spinr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/scorr-icon.webp" alt="scorr" title="scorr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/focusr-icon.webp" alt="focusr" title="focusr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/roundr-icon.webp" alt="roundr" title="roundr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/pulsr-icon.webp" alt="pulsr" title="pulsr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/loudr-icon.webp" alt="loudr" title="loudr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/tunr-icon.webp" alt="tunr" title="tunr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/magnr-icon.webp" alt="magnr" title="magnr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/dozr-icon.webp" alt="dozr" title="dozr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/hertzr-icon.webp" alt="hertzr" title="hertzr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/hudr-icon.webp" alt="hudr" title="hudr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/moovr-icon.webp" alt="moovr" title="moovr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/glidr-icon.webp" alt="glidr" title="glidr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/thinkr-icon.webp" alt="thinkr" title="thinkr" width="44" height="44" loading="lazy">
-        <img src="./assets/aapps/dividr-icon.webp" alt="dividr" title="dividr" width="44" height="44" loading="lazy">
-      </div>
-    </div>
-  </div>
-  <!-- aapps:bundle:end -->
 </section>
 
 <!-- ─── About ─────────────────────────────────────────────── -->
